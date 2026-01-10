@@ -21,8 +21,11 @@ public class LightningWand extends Item {
     public ActionResult use(World world, PlayerEntity user, Hand hand) {
         // Server-side only: prevents desync & ghost entities
         if (world.isClient()) {
-            return ActionResult.PASS;
+            user.swingHand(hand);
+            return ActionResult.SUCCESS;
         }
+
+        user.swingHand(hand, true);
 
         // How far the spell can reach
         double range = 30.0;
