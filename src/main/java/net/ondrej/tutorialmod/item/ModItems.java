@@ -14,6 +14,7 @@ public class ModItems {
 
     // Create via Settings so we can set the registry key before constructing the Item
     public static final Item PINK_GARNET = registerItem("pink_garnet", new Item.Settings());
+    public static final Item MAGIC_GARNET = registerItem("magic_garnet", new Item.Settings());
 
     private static Item registerItem(String name, Item.Settings settings) {
         Identifier id = Identifier.of(TutorialMod.MOD_ID, name);
@@ -31,6 +32,7 @@ public class ModItems {
 
         ItemGroupEvents.modifyEntriesEvent(ItemGroups.INGREDIENTS).register(entries -> {
             entries.add(PINK_GARNET);
+            entries.add(MAGIC_GARNET);
         });
     }
 }
